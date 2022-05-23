@@ -82,7 +82,13 @@ Style dictionary is a format for design tokens implemented and maintained by Ama
 
 We're open to supporting formats! We chose the one that was kept updated and used by another tooling such as Sketch or Figma.
 
+## Current Tooling
+
+* [PostCSS Design Tokens]: PostCSS Plugin to consume design tokens and insert them into CSS.
+* [CSSTools Design Tokens for VSCode]: *Beta* plugin for VSCode which offers autocomplete and hover information.
+
 [PostCSS Env Function]: https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-env-function
 [PostCSS Custom Properties]: https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-custom-properties
 [PostCSS Preset Env]: https://github.com/csstools/postcss-plugins/tree/main/plugin-packs/postcss-preset-env
 [PostCSS Design Tokens]: https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-design-tokens
+[CSSTools Design Tokens for VSCode]: https://marketplace.visualstudio.com/items?itemName=RomainMenke.csstools-design-tokens
