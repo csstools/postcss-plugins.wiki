@@ -82,6 +82,8 @@ Most design tools allow you to export values as either `px` or `rem` but this al
 
 We're open to supporting formats! We chose the one that was kept updated and used by another tooling such as Sketch or Figma.
 
+We definitely want to add support for the [Design tokens specification] as soon as it is ready.
+
 ## Current Tooling
 
 * [PostCSS Design Tokens]: PostCSS Plugin to consume design tokens and insert them into CSS.
@@ -93,3 +95,4 @@ We're open to supporting formats! We chose the one that was kept updated and use
 [PostCSS Design Tokens]: https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-design-tokens
 [CSSTools Design Tokens for VSCode]: https://marketplace.visualstudio.com/items?itemName=RomainMenke.csstools-design-tokens
 [Style dictionary]: https://amzn.github.io/style-dictionary/#/
+[Design tokens specification]: https://tr.designtokens.org
