@@ -76,7 +76,7 @@ Most design tools allow you to export values as either `px` or `rem` but this al
 
 ### What is a Style Dictionary?
 
-Style dictionary is a format for design tokens implemented and maintained by Amazon.
+[Style dictionary] is a format for design tokens implemented and maintained by Amazon.
 
 ### Can you support other formats?
 
@@ -92,3 +92,4 @@ We're open to supporting formats! We chose the one that was kept updated and use
 [PostCSS Preset Env]: https://github.com/csstools/postcss-plugins/tree/main/plugin-packs/postcss-preset-env
 [PostCSS Design Tokens]: https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-design-tokens
 [CSSTools Design Tokens for VSCode]: https://marketplace.visualstudio.com/items?itemName=RomainMenke.csstools-design-tokens
+[Style dictionary](https://amzn.github.io/style-dictionary/#/)
