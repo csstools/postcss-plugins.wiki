@@ -8,7 +8,9 @@ The following plugins have been impacted:
 `enableClientSidePolyfill` now defaults to `false` as opposed to `true`. This disables by default the following plugins:
 
 
-These plugins require browser polyfills that are rarely bundled. This should _slightly_ reduce the amount of work that is done by PostCSS as those plugins won't run by default.
+These plugins require browser polyfills and transform your CSS in ways that makes you dependent on the browser polyfill.
+As these plugins are rarely used and can be harmful we prefer to have these disabled by default.
+
 
 If you did rely on these transformations you should now pass the option as `true` as opposed as not needing to pass it:
 
