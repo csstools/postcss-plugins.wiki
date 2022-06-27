@@ -4,25 +4,25 @@ As a quick summary, we're trying to achieve the following:
 
 #### Closest to spec
 
-> A polyfill should be indistinguishable from the native behaviour
+> A polyfill should be indistinguishable from the native behavior
 
-This has been our motto for a while! We've seen that specs rarely change, but they do! And also, over time, some plugins got some features that were not spec compliant. We've closely reviewed plugins and made corrections where applies.
+This has been our motto for a while! We've seen that specs rarely change, but they do! And also, over time, some plugins got some features that were not spec-compliant. We've closely reviewed plugins and made corrections where applies.
 
 #### Removing old links
 
 Back when all of the plugins were moved to the monorepo ([see announcement](https://github.com/csstools/postcss-plugins/discussions/75)) we've been enforcing a consistent style among the plugins, both in terms of code style but also in file organization. This meant that links from `unpkg` hinted within plugins that require browser polyfills would have stopped working. To avoid creating more breaking changes, we had some script to copy to the old placement.
 
-This script has now been removed so you will need to use the new locations if you were relying in the old ones.
+This script has now been removed so you will need to use the new locations if you rely on the old ones.
 
 #### Disabling side effects
 
-As hinted [back in January](https://github.com/csstools/postcss-plugins/blob/main/plugin-packs/postcss-preset-env/CHANGELOG.md#721-january-12-2022), we're now not enabling by default plugins that require a browser polyfill. We've seen that those are "expected" to work but the implication of having a separate polyfill bundled within your JavaScript pipeline made so those plugins were _almost_ never bundled in reality.
+As hinted [back in January](https://github.com/csstools/postcss-plugins/blob/main/plugin-packs/postcss-preset-env/CHANGELOG.md#721-january-12-2022), we're now not enabling by default plugins that require a browser polyfill. We've seen that those are "expected" to work but the implication of having a separate polyfill bundled within your JavaScript pipeline made. Hence, those plugins were _almost_ never bundled in reality.
 
 #### Removing per-package CLI
 
-There were some plugins that had CLI packages distributed and some that didn't, we remmediated that by creating a [global CLI](https://github.com/csstools/postcss-plugins/tree/main/cli/csstools-cli). While we don't recommend using the CLI as part of any pipeline, it's definitely useful when trying to quickly debug or demonstrate something.
+There were some plugins that had CLI packages distributed and some that didn't, we remediated that by creating a [global CLI](https://github.com/csstools/postcss-plugins/tree/main/cli/csstools-cli). While we don't recommend using the CLI as part of any pipeline, it's definitely useful when trying to quickly debug or demonstrate something.
 
-We've removed those outliers that still kept an independent CLI so if you were relying on that, you should now migrate to use [@csstools/csstools-cli](https://www.npmjs.com/package/@csstools/csstools-cli)
+We've removed those outliers that still kept an independent CLI so if you were relying on that, you should now migrate to use [@csstools/csstools-cli](https://www.npmjs.com/package/@csstools/csstools-cli).
 
 ## Impacted plugins
 
@@ -37,6 +37,7 @@ The following plugins have been impacted:
 
 Internal CLI has been removed.
 Old CDN urls have been removed.
+Browser polyfill has updated the initialization.
 
 #### How to migrate:
 
@@ -52,6 +53,16 @@ Old CDN urls have been removed.
 ```diff
 - cssBlankPseudo(document)
 + cssBlankPseudoInit()
+```
+
+```diff
+- cssBlankPseudo({
+-  attr: false,
+-  className: 'blank'
+- })
++ cssBlankPseudoInit({
++  replaceWith: '.blank'
++ })
 ```
 
 ### PostCSS Has Pseudo breaking changes
