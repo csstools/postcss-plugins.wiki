@@ -39,7 +39,7 @@ Internal CLI has been removed.
 Old CDN urls have been removed.
 Browser polyfill has updated the initialization.
 
-#### How to migrate:
+#### How to migrate
 
 - If you use a CDN url, please update it.
 - Re-build your CSS with the new version of the library.
