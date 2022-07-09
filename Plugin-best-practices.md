@@ -131,3 +131,59 @@ if (!options.preserve) {
 	decl.remove();
 }
 ```
+
+## Custom property fallbacks
+
+Custom properties can't have fallbacks as those we know from non-custom properties.
+Custom properties become valid/invalid differently and in plugins we need to take extra measures not to break things for users.
+
+```css
+/* does not work */
+:root {
+	--foo: red; /* will never be used */
+	--foo: color(display-p3 1 0 0);
+}
+```
+
+vs.
+
+```css
+/* works */
+:root {
+	--foo: red; /* will never be used */
+}
+
+@supports (color: color(display-p3 1 0 0)) {
+	/* conditionally redefine the custom property */
+	:root {
+		--foo: color(display-p3 1 0 0);
+	}
+}
+```
+
+## Manual fallback declarations
+
+Some users or another plugin might already provide fallbacks.
+In those cases we do not want to add an extra fallback and assume that the existing fallbacks are better.
+
+```css
+.example {
+	color: red; /* existing fallback */
+	color: color(display-p3 1 0 0); /* should be ignored by plugins */
+}
+```
+
+This also serves as an escape hatch for users.
+If there is a bug in a plugin they can manually set a fallback and the plugin should then ignore this bit.
+
+## `@supports` ancestors
+
+If a user is manually adding `@supports` rules around CSS a plugin could transform it should be ignored just the same as manually written fallbacks.
+
+```css
+@supports (color: color(display-p3 1 0 0)) {
+	.example {
+		color: color(display-p3 1 0 0); /* should be ignored by plugins */
+	}
+}
+```
