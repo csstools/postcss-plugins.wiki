@@ -124,7 +124,9 @@ We have deprecated [the experimental version](https://www.npmjs.com/package/@css
 These plugins require browser polyfills and transform your CSS in ways that make you dependent on the browser polyfill.
 As these plugins are rarely used and can be harmful we prefer to have these disabled by default.
 
-If you did rely on these transformations you should now pass the option as `true` as opposed to not needing to pass it:
+#### How to migrate
+
+If you did rely on plugins that need a client-side polyfill now pass the option `enableClientSidePolyfills` as `true` as opposed to not needing to pass it:
 
 ```diff
 postcssPresetEnv({
