@@ -87,3 +87,47 @@ these are all valid :
  Color: CurrentColor;
 }
 ```
+
+## PostCSS 8 visitors
+
+For most plugins we want to avoid `Once` and `OnceExit`.
+These however are not forbidden and some plugins can only work correctly at the start or end of processing.
+
+Using the correct one is important in the context of `postcss-preset-env`.
+There is no golden rule here that fixes all issues.
+
+Using a broader or more specific visitor will effect the order of execution:
+
+```js
+Declaration(decl) {
+	// runs together with other `Declaration` visitors
+	// in the order of adding plugins 
+}
+```
+
+```js
+Declaration: {
+	color(colorDecl) {
+		// runs together with other `Declaration:color` visitors
+		// in the order of adding plugins 
+		// ! After all `Declaration` visitors
+	}
+}
+```
+
+## Always clone modified nodes
+
+Only changing a property of a PostCSS node will not trigger other plugins to revisit this node.
+Make sure to always clone nodes if aspects are modified.
+
+```js
+// Always clone
+decl.cloneBefore({
+	value: modifiedValue,
+});
+
+// Optionally remove the original
+if (!options.preserve) {
+	decl.remove();
+}
+```
