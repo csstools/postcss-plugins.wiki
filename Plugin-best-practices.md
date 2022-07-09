@@ -70,3 +70,20 @@ if ( ! lowerCaseSelector.includes(':has(') ) {
 	return;
 }
 ```
+
+## Case (in)sensitivity
+
+CSS is very specific about case sensitivity in keywords, properties and selectors.
+Be aware of which bits are case sensitive or insensitive when detecting parts to replace and/or modify.
+
+these are all valid :
+
+```css
+:FOCUS {
+ color: currentColor;
+}
+
+:Focus {
+ Color: CurrentColor;
+}
+```
