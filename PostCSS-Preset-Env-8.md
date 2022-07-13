@@ -8,7 +8,7 @@ As a quick summary, we're trying to achieve the following:
 
 This has been our motto for a while! We've seen that specs rarely change, but they do! And also, over time, some plugins got some features that were not spec-compliant. We've closely reviewed plugins and made corrections where needed.
 
-## Removing old links
+## Removing old CDN links
 
 Back when all of the plugins were moved to the monorepo ([see announcement](https://github.com/csstools/postcss-plugins/discussions/75)) we've been enforcing a consistent style among the plugins, both in terms of code style but also in file organization. This meant that links from `unpkg` hinted within plugins that require browser polyfills would have stopped working. To avoid creating more breaking changes, we had some script to copy to the old placement.
 
