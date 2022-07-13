@@ -16,7 +16,9 @@ This script has now been removed so you will need to use the new locations if yo
 
 ## Disabling side effects
 
-As hinted [back in January](https://github.com/csstools/postcss-plugins/blob/main/plugin-packs/postcss-preset-env/CHANGELOG.md#721-january-12-2022), we're no longer enabling plugins that require a browser polyfill by default. We've seen that those are "expected" to work but the implication of having a separate polyfill bundled within your JavaScript pipeline made. Hence, those plugins were _almost_ never bundled in reality.
+As hinted [back in January](https://github.com/csstools/postcss-plugins/blob/main/plugin-packs/postcss-preset-env/CHANGELOG.md#721-january-12-2022), we're no longer enabling plugins that require a browser polyfill by default. We've seen that those are "expected" to work but that it wasn't obvious that a separate browser polyfill was also needed. Hence, those plugins were _almost_ never bundled and the feature _almost_ never worked.
+
+The end result is that a minimal config of `postcss-preset-env` is more correct and will work for more users and cases.
 
 ## Removing per-package CLI
 
