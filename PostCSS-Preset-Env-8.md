@@ -6,7 +6,7 @@ As a quick summary, we're trying to achieve the following:
 
 > A polyfill should be indistinguishable from the native behavior
 
-This has been our motto for a while! We've seen that specs rarely change, but they do! And also, over time, some plugins got some features that were not spec-compliant. We've closely reviewed plugins and made corrections where applies.
+This has been our motto for a while! We've seen that specs rarely change, but they do! And also, over time, some plugins got some features that were not spec-compliant. We've closely reviewed plugins and made corrections where needed.
 
 ## Removing old links
 
