@@ -182,3 +182,48 @@ The old global object has been removed.
 + 	/* your styles ... */
 + }
 ```
+
+### `exportTo` removal
+
+#### `postcss-custom-selectors`
+
+The `exportTo` option **used** to specify destinations where custom selectors can be exported to, which might have been CSS, JS, and JSON files, functions, and directly passed objects.
+
+This feature has been removed as it was outside the scope of the plugin.
+
+```js
+postcssCustomSelectors({
+	exportTo: 'path/to/file.css' // @custom-selector :--heading h1, h2, h3;
+});
+```
+
+The replacement for this feature is [PostCSS Extract](https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-extract#readme).
+
+To match the format from the removed `exportTo` option you can use this snippet :
+
+```js
+const postcss = require('postcss');
+const postcssCustomSelectors = require('postcss-custom-selectors');
+const postcssExtract = require('@csstools/postcss-extract');
+
+postcss([
+	postcssExtract({
+		queries: {
+			customSelectors: 'atrule[name="custom-selector"]'
+		},
+		results: (results) => {
+			const formatted = {}
+
+			results.customSelectors.forEach((atRule) => {
+				const splitIndex = atRule.params.indexOf(' '); // split after the custom selector name
+				formatted[atRule.params.slice(0, splitIndex)] = atRule.params.slice(splitIndex+1).trim();
+			});
+
+			console.log({
+				customSelectors: formatted
+			});
+		}
+	})
+	postcssCustomSelectors(/* pluginOptions */)
+]).process(YOUR_CSS /*, processOptions */);
+```
