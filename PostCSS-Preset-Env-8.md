@@ -47,6 +47,9 @@ The following plugins have been impacted:
 
 * [PostCSS Preset Env](https://github.com/csstools/postcss-plugins/wiki/PostCSS-Preset-Env-8/#postcss-preset-env-breaking-changes)
 * [PostCSS Blank Pseudo](https://github.com/csstools/postcss-plugins/wiki/PostCSS-Preset-Env-8/#postcss-blank-pseudo-breaking-changes)
+* [PostCSS Custom Media](https://github.com/csstools/postcss-plugins/wiki/PostCSS-Preset-Env-8/#postcss-custom-media-breaking-changes)
+* [PostCSS Custom Properties](https://github.com/csstools/postcss-plugins/wiki/PostCSS-Preset-Env-8/#postcss-custom-properties-breaking-changes)
+* [PostCSS Custom Selectors](https://github.com/csstools/postcss-plugins/wiki/PostCSS-Preset-Env-8/#postcss-custom-selectors-breaking-changes)
 * [PostCSS Focus Visible](https://github.com/csstools/postcss-plugins/wiki/PostCSS-Preset-Env-8/#postcss-focus-visible-breaking-changes)
 * [PostCSS Focus Within](https://github.com/csstools/postcss-plugins/wiki/PostCSS-Preset-Env-8/#postcss-focus-within-breaking-changes)
 * [PostCSS Has Pseudo](https://github.com/csstools/postcss-plugins/wiki/PostCSS-Preset-Env-8/#postcss-has-pseudo-breaking-changes)
@@ -135,7 +138,7 @@ Generated CSS is now also different since it prepends `js-blank-pseudo` to the d
 + })
 ```
 
-### PostCSS Custom Media
+### PostCSS Custom Media breaking changes
 
 - `importFrom` or `exportTo` plugin options were removed
 - implement logical evaluation of complex media queries
@@ -146,7 +149,7 @@ If you used the `importFrom` or `exportTo` plugin options you will need to refac
 
 If you use relatively complex media queries together with `@custom-media` you should verify that the outcome is still the same.
 
-### PostCSS Custom Properties
+### PostCSS Custom Properties breaking changes
 
 - `importFrom` or `exportTo` plugin options were removed
 
@@ -155,7 +158,7 @@ If you use relatively complex media queries together with `@custom-media` you sh
 If you used the `importFrom` or `exportTo` plugin options you will need to refactor your code so that you no longer rely on those sub features.
 
 
-### PostCSS Custom Selectors
+### PostCSS Custom Selectors breaking changes
 
 - `importFrom` or `exportTo` plugin options were removed
 - always use :is() in transformed selectors
