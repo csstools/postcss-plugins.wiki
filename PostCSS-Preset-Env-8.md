@@ -135,6 +135,51 @@ Generated CSS is now also different since it prepends `js-blank-pseudo` to the d
 + })
 ```
 
+### PostCSS Custom Media
+
+- `importFrom` or `exportTo` plugin options were removed
+- implement logical evaluation of complex media queries
+
+#### How to migrate
+
+If you used the `importFrom` or `exportTo` plugin options you will need to refactor your code so that you no longer rely on those sub features.
+
+If you use relatively complex media queries together with `@custom-media` you should verify that the outcome is still the same.
+
+### PostCSS Custom Properties
+
+- `importFrom` or `exportTo` plugin options were removed
+
+#### How to migrate
+
+If you used the `importFrom` or `exportTo` plugin options you will need to refactor your code so that you no longer rely on those sub features.
+
+
+### PostCSS Custom Selectors
+
+- `importFrom` or `exportTo` plugin options were removed
+- always use :is() in transformed selectors
+
+The usage of `:is()` is important to align Custom Selectors with it's draft specification and with CSS Nesting.
+
+#### How to migrate
+
+If you used the `importFrom` or `exportTo` plugin options you will need to refactor your code so that you no longer rely on those sub features.
+
+If you use pseudo elements in custom selectors (e.g. `::before`) you will need to rewrite your custom selectors to remove these.
+
+```diff
+- @custom-selector :--pseudos ::before, ::after;
+- 
+- :--pseudos {
++ ::before, ::after {
+  content: "";
+}
+```
+
+If you use complex selectors (e.g. `.foo + .bar`) you will need to verify your project.
+The matched elements can be different.
+
 ### PostCSS Focus Visible breaking changes
 
 We've changed generated classes so it prepends `.js-focus-visible` to them. That way CSS is applied when the polyfill is known to be running. This class is added automatically by [WICG's polyfill](https://github.com/WICG/focus-visible).
