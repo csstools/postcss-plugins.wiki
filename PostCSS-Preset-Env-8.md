@@ -33,6 +33,8 @@ Initially we created two plugins that we think have more potential in the long r
 - [PostCSS Design Tokens](https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-design-tokens#readme) to "import" bits of CSS.
 - [PostCSS Extract](https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-extract#readme) to "export" bits of CSS.
 
+[See an example of `postcss-extract` to replace `exportTo`](https://github.com/csstools/postcss-plugins/wiki/PostCSS-Preset-Env-8#exportto-removal)
+
 ## Removing per-package CLI
 
 There were some plugins that had CLI packages distributed and some that didn't, we remediated that by creating a [global CLI](https://github.com/csstools/postcss-plugins/tree/main/cli/csstools-cli). While we don't recommend using the CLI as part of any pipeline, it's definitely useful when trying to quickly debug or demonstrate something.
