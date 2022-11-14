@@ -14,11 +14,24 @@ Back when all of the plugins were moved to the monorepo ([see announcement](http
 
 This script has now been removed so you will need to use the new locations if you rely on the old ones.
 
-## Disabling side effects
+## Disabling plugins by default that require a browser polyfill
 
-As hinted [back in January](https://github.com/csstools/postcss-plugins/blob/main/plugin-packs/postcss-preset-env/CHANGELOG.md#721-january-12-2022), we're no longer enabling plugins that require a browser polyfill by default. We've seen that those are "expected" to work but that it wasn't obvious that a separate browser polyfill was also needed. Hence, those plugins were _almost_ never bundled and the feature _almost_ never worked.
+As hinted [back in January](https://github.com/csstools/postcss-plugins/blob/main/plugin-packs/postcss-preset-env/CHANGELOG.md#721-january-12-2022), we're no longer enabling plugins that require a browser polyfill by default. We've seen that those are "expected" to just work and that it wasn't obvious that a separate browser polyfill was also needed. In realitity those plugins were _almost_ never bundled and the feature _almost_ never worked.
 
-The end result is that a minimal config of `postcss-preset-env` is more correct and will work for more users and cases.
+The end result of changing this default is that a minimal config of `postcss-preset-env` is more correct and will work for more users and cases.
+
+## Removing side effects from plugins
+
+We want you to be able to remove/disable any plugin from `postcss-preset-env` if the feature is sufficiently supported in browsers.
+Some plugins however had sub features which were not a polyfill.
+
+The most notable were `importFrom` and `exportTo`. We discussed this in detail here : https://github.com/csstools/postcss-plugins/discussions/192.
+
+We do value those sub features but we think they are worthy of dedicated plugins and should be kept separate from `postcss-preset-env`.
+
+Initially we created two plugins that we think have more potential in the long run :
+- [PostCSS Design Tokens](https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-design-tokens#readme) to "import" bits of CSS.
+- [PostCSS Extract](https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-extract#readme) to "export" bits of CSS.
 
 ## Removing per-package CLI
 
@@ -30,12 +43,59 @@ We've removed those outliers that still kept an independent CLI so if you were r
 
 The following plugins have been impacted:
 
+* [PostCSS Preset Env](https://github.com/csstools/postcss-plugins/wiki/PostCSS-Preset-Env-8/#postcss-preset-env-breaking-changes)
 * [PostCSS Blank Pseudo](https://github.com/csstools/postcss-plugins/wiki/PostCSS-Preset-Env-8/#postcss-blank-pseudo-breaking-changes)
 * [PostCSS Focus Visible](https://github.com/csstools/postcss-plugins/wiki/PostCSS-Preset-Env-8/#postcss-focus-visible-breaking-changes)
 * [PostCSS Focus Within](https://github.com/csstools/postcss-plugins/wiki/PostCSS-Preset-Env-8/#postcss-focus-within-breaking-changes)
 * [PostCSS Has Pseudo](https://github.com/csstools/postcss-plugins/wiki/PostCSS-Preset-Env-8/#postcss-has-pseudo-breaking-changes)
-* [PostCSS Preset Env](https://github.com/csstools/postcss-plugins/wiki/PostCSS-Preset-Env-8/#postcss-preset-env-breaking-changes)
 * [Prefers Color Scheme](https://github.com/csstools/postcss-plugins/wiki/PostCSS-Preset-Env-8/#prefers-color-scheme-breaking-changes)
+
+### PostCSS Preset Env breaking changes
+
+#### `enableClientSidePolyfills` now defaults to `false` as opposed to `true`.
+
+This disables by default the following plugins:
+
+* [PostCSS Blank Pseudo](https://github.com/csstools/postcss-plugins/tree/main/plugins/css-blank-pseudo)
+* [PostCSS Focus Visible](https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-focus-visible)
+* [PostCSS Focus Within](https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-focus-within)
+* [PostCSS Has Pseudo](https://github.com/csstools/postcss-plugins/blob/main/plugins/css-has-pseudo)
+* [Prefers Color Scheme Query](https://github.com/csstools/postcss-plugins/blob/main/plugins/css-prefers-color-scheme)
+
+These plugins require browser polyfills and transform your CSS in ways that make you dependent on the browser polyfill.
+As these plugins are rarely used and can be harmful we prefer to have these disabled by default.
+
+##### How to migrate
+
+If you did rely on plugins that need a client-side polyfill now pass the option `enableClientSidePolyfills` as `true` as opposed to not needing to pass it:
+
+```diff
+postcssPresetEnv({
++  enableClientSidePolyfill: true
+});
+```
+
+#### `importFrom` and `exportTo` plugin options were removed.
+
+This affects the following plugins:
+
+* [PostCSS Custom Media](https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-custom-media)
+* [PostCSS Custom Properties](https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-custom-properties)
+* [PostCSS Custom Selectors](https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-custom-selectors)
+
+##### How to migrate
+
+If you used the `importFrom` or `exportTo` plugin options you will need to refactor your code so that you no longer rely on those sub features.
+
+#### [PostCSS Env Function](https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-env-function) was removed from `postcss-preset-env`
+
+This plugin didn't actually polyfill a native feature.
+
+##### How to migrate
+
+If you used the `env()` function in CSS with custom properties you will need to refactor your code sot that you no longer rely on this feature.
+
+--------------------------
 
 ### PostCSS Blank Pseudo breaking changes
 
@@ -113,28 +173,6 @@ We have deprecated [the experimental version](https://www.npmjs.com/package/@css
 + <script src="https://unpkg.com/css-has-pseudo/dist/browser-global.js"></script>
 ```
 
-### PostCSS Preset Env breaking changes
-
-`enableClientSidePolyfills` now defaults to `false` as opposed to `true`. This disables by default the following plugins:
-
-* [PostCSS Blank Pseudo](https://github.com/csstools/postcss-plugins/tree/main/plugins/css-blank-pseudo)
-* [PostCSS Focus Visible](https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-focus-visible)
-* [PostCSS Focus Within](https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-focus-within)
-* [PostCSS Has Pseudo](https://github.com/csstools/postcss-plugins/blob/main/plugins/css-has-pseudo)
-* [Prefers Color Scheme Query](https://github.com/csstools/postcss-plugins/blob/main/plugins/css-prefers-color-scheme)
-
-These plugins require browser polyfills and transform your CSS in ways that make you dependent on the browser polyfill.
-As these plugins are rarely used and can be harmful we prefer to have these disabled by default.
-
-#### How to migrate
-
-If you did rely on plugins that need a client-side polyfill now pass the option `enableClientSidePolyfills` as `true` as opposed to not needing to pass it:
-
-```diff
-postcssPresetEnv({
-+  enableClientSidePolyfill: true
-});
-```
 
 ### Prefers Color Scheme breaking changes
 
