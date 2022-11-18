@@ -315,7 +315,7 @@ postcss([
 				customSelectors: formatted
 			});
 		}
-	})
+	}),
 	postcssCustomSelectors(/* pluginOptions */)
 ]).process(YOUR_CSS /*, processOptions */);
 ```
