@@ -57,6 +57,7 @@ The following plugins have been impacted:
 * [PostCSS Focus Visible](https://github.com/csstools/postcss-plugins/wiki/PostCSS-Preset-Env-8/#postcss-focus-visible-breaking-changes)
 * [PostCSS Focus Within](https://github.com/csstools/postcss-plugins/wiki/PostCSS-Preset-Env-8/#postcss-focus-within-breaking-changes)
 * [PostCSS Has Pseudo](https://github.com/csstools/postcss-plugins/wiki/PostCSS-Preset-Env-8/#postcss-has-pseudo-breaking-changes)
+* [PostCSS Logical](https://github.com/csstools/postcss-plugins/wiki/PostCSS-Preset-Env-8/#postcss-logical-breaking-changes)
 * [Prefers Color Scheme](https://github.com/csstools/postcss-plugins/wiki/PostCSS-Preset-Env-8/#prefers-color-scheme-breaking-changes)
 
 ### PostCSS Preset Env breaking changes
@@ -112,9 +113,9 @@ The internal CLI exposed by the package has been removed in favor of the [global
 
 The old CDN URLs have been removed.
 
-The browser polyfill has updated the initialization which means you need to update how it's called. 
+The browser polyfill has updated the initialization which means you need to update how it's called.
 
-Generated CSS is now also different since it prepends `js-blank-pseudo` to the document on initialization so CSS doesn't start applying till then. 
+Generated CSS is now also different since it prepends `js-blank-pseudo` to the document on initialization so CSS doesn't start applying till then.
 
 #### How to migrate
 
@@ -195,7 +196,7 @@ Even though there's no migration needed for this change, you might have been rel
 
 ### PostCSS Focus Visible breaking changes
 
-We've changed generated classes so it prepends `.js-focus-within` to them. That way CSS is applied when the polyfill is known to be running. This class is added automatically by our browser polyfill which is now bundled within `postcss-focus-visible` as opposed to using [the one from JSXTools](https://github.com/jsxtools/focus-within). 
+We've changed generated classes so it prepends `.js-focus-within` to them. That way CSS is applied when the polyfill is known to be running. This class is added automatically by our browser polyfill which is now bundled within `postcss-focus-visible` as opposed to using [the one from JSXTools](https://github.com/jsxtools/focus-within).
 
 #### How to migrate
 
@@ -214,7 +215,7 @@ We have deprecated [the experimental version](https://www.npmjs.com/package/@css
 #### How to migrate
 
 - Re-build your CSS with the new version of the library.
-- If you were relying on `@csstools/css-has-pseudo-experimental`, please use [css-has-pseudo](https://www.npmjs.com/package/css-has-pseudo).  
+- If you were relying on `@csstools/css-has-pseudo-experimental`, please use [css-has-pseudo](https://www.npmjs.com/package/css-has-pseudo).
 - If you use a CDN URL, please update it.
 
 ```diff
@@ -227,6 +228,42 @@ We have deprecated [the experimental version](https://www.npmjs.com/package/@css
 + <script src="https://unpkg.com/css-has-pseudo/dist/browser-global.js"></script>
 ```
 
+#### How to migrate
+
+- Re-build your CSS with the new version of the library.
+- If you were relying on `@csstools/css-has-pseudo-experimental`, please use [css-has-pseudo](https://www.npmjs.com/package/css-has-pseudo).
+- If you use a CDN URL, please update it.
+
+```diff
+- <script src="https://unpkg.com/css-has-pseudo/browser"></script>
++ <script src="https://unpkg.com/css-has-pseudo/dist/browser-global.js"></script>
+```
+
+```diff
+- <script src="https://unpkg.com/css-has-pseudo/browser.min"></script>
++ <script src="https://unpkg.com/css-has-pseudo/dist/browser-global.js"></script>
+```
+
+### PostCSS Logical breaking changes
+
+We have removed support for the `logical` keyword for  `margin`, `padding`, `border-width`, `border-style`, `border-color` properties. The main reason is that the rest of the spec has been implemented by all main browsers but none of them support the `logical` keyword. There's also a warning around it on the spec. See [4.7. Four-Directional Shorthand Properties](https://www.w3.org/TR/css-logical-1/#logical-shorthand-keyword) and also [[css-logical] Flow-relative syntax for margin-like shorthands #1282](https://github.com/w3c/csswg-drafts/issues/1282).
+
+We have also changed how the plugin works in general. It no longer uses `:dir` to apply logical properties. This was done for several reasons:
+
+- It increases specificity of the generated CSS which is not ideal.
+- It does not fully cover all use cases for vertical languages for example.
+
+#### How to migrate
+
+- If you were relying on the usage of `:dir` you need to refactor your code.
+- The `dir` option has been removed. If you were using it, you can now change the `inlineDirection` option: 
+
+```diff
+postcssLogical({
+-  dir: 'rtl',
++  inlineDirection: 'right-to-left',
+});
+```
 
 ### Prefers Color Scheme breaking changes
 
