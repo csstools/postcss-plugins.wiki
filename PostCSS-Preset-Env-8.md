@@ -248,6 +248,8 @@ We have deprecated [the experimental version](https://www.npmjs.com/package/@css
 
 We have removed support for the `logical` keyword for  `margin`, `padding`, `border-width`, `border-style`, `border-color` properties. The main reason is that the rest of the spec has been implemented by all main browsers but none of them support the `logical` keyword. There's also a warning around it on the spec. See [4.7. Four-Directional Shorthand Properties](https://www.w3.org/TR/css-logical-1/#logical-shorthand-keyword) and also [[css-logical] Flow-relative syntax for margin-like shorthands #1282](https://github.com/w3c/csswg-drafts/issues/1282).
 
+We have removed support for the `preserve` attribute. Logical properties can map to different physical properties which could lead to unexpected results. 
+
 We have also changed how the plugin works in general. It no longer uses `:dir` to apply logical properties. This was done for several reasons:
 
 - It increases specificity of the generated CSS which is not ideal.
