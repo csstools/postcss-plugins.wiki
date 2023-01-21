@@ -58,6 +58,7 @@ The following plugins have been impacted:
 * [PostCSS Focus Within](https://github.com/csstools/postcss-plugins/wiki/PostCSS-Preset-Env-8/#postcss-focus-within-breaking-changes)
 * [PostCSS Has Pseudo](https://github.com/csstools/postcss-plugins/wiki/PostCSS-Preset-Env-8/#postcss-has-pseudo-breaking-changes)
 * [PostCSS Logical](https://github.com/csstools/postcss-plugins/wiki/PostCSS-Preset-Env-8/#postcss-logical-breaking-changes)
+* [PostCSS Nested](https://github.com/csstools/postcss-plugins/wiki/PostCSS-Preset-Env-8/#postcss-nested-breaking-changes)
 * [Prefers Color Scheme](https://github.com/csstools/postcss-plugins/wiki/PostCSS-Preset-Env-8/#prefers-color-scheme-breaking-changes)
 
 ### PostCSS Preset Env breaking changes
@@ -145,7 +146,7 @@ Generated CSS is now also different since it prepends `js-blank-pseudo` to the d
 
 ### PostCSS Custom Media breaking changes
 
-- `importFrom` or `exportTo` plugin options were removed
+- `importFrom` and `exportTo` plugin options were removed
 - implement logical evaluation of complex media queries
 
 #### How to migrate
@@ -156,7 +157,7 @@ If you use relatively complex media queries together with `@custom-media` you sh
 
 ### PostCSS Custom Properties breaking changes
 
-- `importFrom` or `exportTo` plugin options were removed
+- `importFrom` and `exportTo` plugin options were removed
 
 #### How to migrate
 
@@ -165,7 +166,7 @@ If you used the `importFrom` or `exportTo` plugin options you will need to refac
 
 ### PostCSS Custom Selectors breaking changes
 
-- `importFrom` or `exportTo` plugin options were removed
+- `importFrom` and `exportTo` plugin options were removed
 - always use :is() in transformed selectors
 
 The usage of `:is()` is important to align Custom Selectors with it's draft specification and with CSS Nesting.
@@ -178,7 +179,7 @@ If you use pseudo elements in custom selectors (e.g. `::before`) you will need t
 
 ```diff
 - @custom-selector :--pseudos ::before, ::after;
-- 
+-
 - :--pseudos {
 + ::before, ::after {
   content: "";
@@ -248,7 +249,9 @@ We have deprecated [the experimental version](https://www.npmjs.com/package/@css
 
 We have removed support for the `logical` keyword for  `margin`, `padding`, `border-width`, `border-style`, `border-color` properties. The main reason is that the rest of the spec has been implemented by all main browsers but none of them support the `logical` keyword. There's also a warning around it on the spec. See [4.7. Four-Directional Shorthand Properties](https://www.w3.org/TR/css-logical-1/#logical-shorthand-keyword) and also [[css-logical] Flow-relative syntax for margin-like shorthands #1282](https://github.com/w3c/csswg-drafts/issues/1282).
 
-We have removed support for the `preserve` attribute. Logical properties can map to different physical properties which could lead to unexpected results. 
+We have also removed support for transforming `resize`, `float` and `clear`. The reason for this is that support on browsers differs greatly from the majority of the properties. This was a concern for us on PostCSS Preset Env given that we only run plugins that are needed depending on your browserconfig. As an example, this would mean that `logical` would be running and transforming `padding-block` when you wouldn't really need it.
+
+We have removed support for the `preserve` attribute. Logical properties can map to different physical properties which could lead to unexpected results.
 
 We have also changed how the plugin works in general. It no longer uses `:dir` to apply logical properties. This was done for several reasons:
 
@@ -258,7 +261,7 @@ We have also changed how the plugin works in general. It no longer uses `:dir` t
 #### How to migrate
 
 - If you were relying on the usage of `:dir` you need to refactor your code.
-- The `dir` option has been removed. If you were using it, you can now change the `inlineDirection` option: 
+- The `dir` option has been removed. If you were using it, you can now change the `inlineDirection` option:
 
 ```diff
 postcssLogical({
@@ -266,6 +269,15 @@ postcssLogical({
 +  inlineDirection: 'right-to-left',
 });
 ```
+
+- If you were relying on transforming `resize`, `float` and `clear` you should now also include [postcss-logical-float-and-clear](https://www.npmjs.com/package/@csstools/postcss-logical-float-and-clear) and [postcss-logical-resize](https://www.npmjs.com/package/@csstools/postcss-logical-resize) in your build.
+
+
+### PostCSS Nested breaking changes
+
+We have removed support for Deno. We never released updates for Deno and we feel we are not helping users by documenting this as supported. If we were to bring this back, it would be in a maintainable way that would support all of the plugins and not only Nested.
+
+Deno is actively working on better support for JavaScript hosted on NPM so if you were relying on this feature, it might get possible to use this in Deno natively. See: https://deno.land/manual@v1.29.4/node/npm_specifiers
 
 ### Prefers Color Scheme breaking changes
 
