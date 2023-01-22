@@ -195,7 +195,7 @@ We've changed generated classes so it prepends `.js-focus-visible` to them. That
 
 Even though there's no migration needed for this change, you might have been relying on the previous behavior which is why we've flagged this release as major.
 
-### PostCSS Focus Visible breaking changes
+### PostCSS Focus Within breaking changes
 
 We've changed generated classes so it prepends `.js-focus-within` to them. That way CSS is applied when the polyfill is known to be running. This class is added automatically by our browser polyfill which is now bundled within `postcss-focus-visible` as opposed to using [the one from JSXTools](https://github.com/jsxtools/focus-within).
 
