@@ -2,7 +2,7 @@ Visit the [`v8` branch](https://github.com/csstools/postcss-plugins/tree/postcss
 
 ------
 
-We're very mindful of the impact that major releases have which is why we're trying to keep the changes well documented, well thought out and establish a good way to move forward.
+We're very mindful of the impact that major releases have, which is why we're trying to keep the changes well documented, well thought out and establish a good way to move forward.
 
 As a quick summary, we're trying to achieve the following:
 
@@ -20,20 +20,20 @@ This script has now been removed so you will need to use the new locations if yo
 
 ## Disabling plugins by default that require a browser polyfill
 
-As hinted [back in January](https://github.com/csstools/postcss-plugins/blob/main/plugin-packs/postcss-preset-env/CHANGELOG.md#721-january-12-2022), we're no longer enabling plugins that require a browser polyfill by default. We've seen that those are "expected" to just work and that it wasn't obvious that a separate browser polyfill was also needed. In realitity those plugins were _almost_ never bundled and the feature _almost_ never worked.
+As hinted [back in January](https://github.com/csstools/postcss-plugins/blob/main/plugin-packs/postcss-preset-env/CHANGELOG.md#721-january-12-2022), we're no longer enabling plugins that require a browser polyfill by default. We've seen that the PostCSS plugins are "expected" to just work and that it wasn't obvious that a separate browser polyfill was also needed. In realitity those polyfills were _almost_ never bundled and the feature _almost_ never worked.
 
-The end result of changing this default is that a minimal config of `postcss-preset-env` is more correct and will work for more users and cases.
+The end result of changing this default is that a minimal config of `postcss-preset-env` is more correct and will work better for more users.
 
 ## Removing side effects from plugins
 
 We want you to be able to remove/disable any plugin from `postcss-preset-env` if the feature is sufficiently supported in browsers.
 Some plugins however had sub features which were not a polyfill.
 
-The most notable were `importFrom` and `exportTo`. We discussed this in detail here : https://github.com/csstools/postcss-plugins/discussions/192.
+The most notable are `importFrom` and `exportTo`. We discussed this in detail here : https://github.com/csstools/postcss-plugins/discussions/192.
 
 We do value those sub features but we think they are worthy of dedicated plugins and should be kept separate from `postcss-preset-env`.
 
-Initially we created two plugins that we think have more potential in the long run :
+We created two plugins that we think have more potential in the long run :
 - [PostCSS Design Tokens](https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-design-tokens#readme) to "import" bits of CSS.
 - [PostCSS Extract](https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-extract#readme) to "export" bits of CSS.
 
@@ -58,7 +58,7 @@ The following plugins have been impacted:
 * [PostCSS Focus Within](https://github.com/csstools/postcss-plugins/wiki/PostCSS-Preset-Env-8/#postcss-focus-within-breaking-changes)
 * [PostCSS Has Pseudo](https://github.com/csstools/postcss-plugins/wiki/PostCSS-Preset-Env-8/#postcss-has-pseudo-breaking-changes)
 * [PostCSS Logical](https://github.com/csstools/postcss-plugins/wiki/PostCSS-Preset-Env-8/#postcss-logical-breaking-changes)
-* [PostCSS Nested](https://github.com/csstools/postcss-plugins/wiki/PostCSS-Preset-Env-8/#postcss-nested-breaking-changes)
+* [PostCSS Nesting](https://github.com/csstools/postcss-plugins/wiki/PostCSS-Preset-Env-8/#postcss-nesting-breaking-changes)
 * [Prefers Color Scheme](https://github.com/csstools/postcss-plugins/wiki/PostCSS-Preset-Env-8/#prefers-color-scheme-breaking-changes)
 
 ### PostCSS Preset Env breaking changes
@@ -74,11 +74,11 @@ This disables by default the following plugins:
 * [Prefers Color Scheme Query](https://github.com/csstools/postcss-plugins/blob/main/plugins/css-prefers-color-scheme)
 
 These plugins require browser polyfills and transform your CSS in ways that make you dependent on the browser polyfill.
-As these plugins are rarely used and can be harmful we prefer to have these disabled by default.
+As these plugins are rarely used and can appear to break your CSS, we prefer to have these disabled by default.
 
 ##### How to migrate
 
-If you did rely on plugins that need a client-side polyfill now pass the option `enableClientSidePolyfills` as `true` as opposed to not needing to pass it:
+If you did rely on plugins that need a client-side polyfill, you must now pass the option `enableClientSidePolyfills` as `true` as opposed to not needing to pass it:
 
 ```diff
 postcssPresetEnv({
@@ -256,7 +256,7 @@ We have removed support for the `preserve` attribute. Logical properties can map
 We have also changed how the plugin works in general. It no longer uses `:dir` to apply logical properties. This was done for several reasons:
 
 - It increases specificity of the generated CSS which is not ideal.
-- It does not fully cover all use cases for vertical languages for example.
+- It does not fully cover all use cases (e.g. for vertical languages).
 
 #### How to migrate
 
@@ -273,7 +273,7 @@ postcssLogical({
 - If you were relying on transforming `resize`, `float` and `clear` you should now also include [postcss-logical-float-and-clear](https://www.npmjs.com/package/@csstools/postcss-logical-float-and-clear) and [postcss-logical-resize](https://www.npmjs.com/package/@csstools/postcss-logical-resize) in your build.
 
 
-### PostCSS Nested breaking changes
+### PostCSS Nesting breaking changes
 
 We have removed support for Deno. We never released updates for Deno and we feel we are not helping users by documenting this as supported. If we were to bring this back, it would be in a maintainable way that would support all of the plugins and not only Nested.
 
