@@ -229,22 +229,6 @@ We have deprecated [the experimental version](https://www.npmjs.com/package/@css
 + <script src="https://unpkg.com/css-has-pseudo/dist/browser-global.js"></script>
 ```
 
-#### How to migrate
-
-- Re-build your CSS with the new version of the library.
-- If you were relying on `@csstools/css-has-pseudo-experimental`, please use [css-has-pseudo](https://www.npmjs.com/package/css-has-pseudo).
-- If you use a CDN URL, please update it.
-
-```diff
-- <script src="https://unpkg.com/css-has-pseudo/browser"></script>
-+ <script src="https://unpkg.com/css-has-pseudo/dist/browser-global.js"></script>
-```
-
-```diff
-- <script src="https://unpkg.com/css-has-pseudo/browser.min"></script>
-+ <script src="https://unpkg.com/css-has-pseudo/dist/browser-global.js"></script>
-```
-
 ### PostCSS Logical breaking changes
 
 We have removed support for the `logical` keyword for  `margin`, `padding`, `border-width`, `border-style`, `border-color` properties. The main reason is that the rest of the spec has been implemented by all main browsers but none of them support the `logical` keyword. There's also a warning around it on the spec. See [4.7. Four-Directional Shorthand Properties](https://www.w3.org/TR/css-logical-1/#logical-shorthand-keyword) and also [[css-logical] Flow-relative syntax for margin-like shorthands #1282](https://github.com/w3c/csswg-drafts/issues/1282).
