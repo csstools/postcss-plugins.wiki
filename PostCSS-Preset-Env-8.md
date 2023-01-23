@@ -29,7 +29,7 @@ The end result of changing this default is that a minimal config of `postcss-pre
 We want you to be able to remove/disable any plugin from `postcss-preset-env` if the feature is sufficiently supported in browsers.
 Some plugins however had sub features which were not a polyfill.
 
-The most notable are `importFrom` and `exportTo`. We discussed this in detail here : https://github.com/csstools/postcss-plugins/discussions/192.
+The most notable are `importFrom` and `exportTo`. We discussed this in detail here: [replacement for `importFrom` and `exportTo`](https://github.com/csstools/postcss-plugins/discussions/192).
 
 We do value those sub features but we think they are worthy of dedicated plugins and should be kept separate from `postcss-preset-env`.
 
