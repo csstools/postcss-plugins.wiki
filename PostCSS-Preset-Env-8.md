@@ -14,13 +14,13 @@ This has been our motto for a while! We've seen that specs rarely change, but th
 
 ## Removing old CDN links
 
-Back when all of the plugins were moved to the monorepo ([see announcement](https://github.com/csstools/postcss-plugins/discussions/75)) we've been enforcing a consistent style among the plugins, both in terms of code style but also in file organization. This meant that links from `unpkg` hinted within plugins that require browser polyfills would have stopped working. To avoid creating more breaking changes, we had some script to copy to the old placement.
+Back when all of the plugins were moved to the monorepo ([see announcement](https://github.com/csstools/postcss-plugins/discussions/75)) we've been enforcing a consistent style among the plugins, both in terms of code style but also in file organization. This meant that links from `unpkg` hinted within plugins that require browser polyfills would have stopped working. To avoid creating more breaking changes, we had some scripts to copy to the old placement.
 
 This script has now been removed so you will need to use the new locations if you rely on the old ones.
 
 ## Disabling plugins by default that require a browser polyfill
 
-As hinted [back in January](https://github.com/csstools/postcss-plugins/blob/main/plugin-packs/postcss-preset-env/CHANGELOG.md#721-january-12-2022), we're no longer enabling plugins that require a browser polyfill by default. We've seen that the PostCSS plugins are "expected" to just work and that it wasn't obvious that a separate browser polyfill was also needed. In realitity those polyfills were _almost_ never bundled and the feature _almost_ never worked.
+As hinted [back in January](https://github.com/csstools/postcss-plugins/blob/main/plugin-packs/postcss-preset-env/CHANGELOG.md#721-january-12-2022), we're no longer enabling plugins that require a browser polyfill by default. We've seen that the PostCSS plugins are "expected" to just work and that it wasn't obvious that a separate browser polyfill was also needed. In reality those polyfills were _almost_ never bundled and the feature _almost_ never worked.
 
 The end result of changing this default is that a minimal config of `postcss-preset-env` is more correct and will work better for more users.
 
@@ -96,7 +96,7 @@ This affects the following plugins:
 
 ##### How to migrate
 
-If you used the `importFrom` or `exportTo` plugin options you will need to refactor your code so that you no longer rely on those sub features.
+If you used the `importFrom` or `exportTo` plugin options you will need to refactor your code so that you no longer rely on those sub-features.
 
 #### [PostCSS Env Function](https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-env-function) was removed from `postcss-preset-env`
 
@@ -104,7 +104,7 @@ This plugin didn't actually polyfill a native feature.
 
 ##### How to migrate
 
-If you used the `env()` function in CSS with custom properties you will need to refactor your code sot that you no longer rely on this feature.
+If you used the `env()` function in CSS with custom properties you will need to refactor your code so that you no longer rely on this feature.
 
 --------------------------
 
@@ -121,7 +121,7 @@ Generated CSS is now also different since it prepends `js-blank-pseudo` to the d
 #### How to migrate
 
 - Re-build your CSS with the new version of the library.
-- If you use a CDN url, please update it.
+- If you use a CDN URL, please update it.
 
 ```diff
 - <script src="https://unpkg.com/css-blank-pseudo/browser"></script>
@@ -151,7 +151,7 @@ Generated CSS is now also different since it prepends `js-blank-pseudo` to the d
 
 #### How to migrate
 
-If you used the `importFrom` or `exportTo` plugin options you will need to refactor your code so that you no longer rely on those sub features.
+If you used the `importFrom` or `exportTo` plugin options you will need to refactor your code so that you no longer rely on those sub-features.
 
 If you use relatively complex media queries together with `@custom-media` you should verify that the outcome is still the same.
 
@@ -169,13 +169,13 @@ If you used the `importFrom` or `exportTo` plugin options you will need to refac
 - `importFrom` and `exportTo` plugin options were removed
 - always use :is() in transformed selectors
 
-The usage of `:is()` is important to align Custom Selectors with it's draft specification and with CSS Nesting.
+The usage of `:is()` is important to align Custom Selectors with its draft specification and with CSS Nesting.
 
 #### How to migrate
 
-If you used the `importFrom` or `exportTo` plugin options you will need to refactor your code so that you no longer rely on those sub features.
+If you used the `importFrom` or `exportTo` plugin options you will need to refactor your code so that you no longer rely on those sub-features.
 
-If you use pseudo elements in custom selectors (e.g. `::before`) you will need to rewrite your custom selectors to remove these.
+If you use pseudo-elements in custom selectors (e.g. `::before`) you will need to rewrite your custom selectors to remove these.
 
 ```diff
 - @custom-selector :--pseudos ::before, ::after;
@@ -233,13 +233,13 @@ We have deprecated [the experimental version](https://www.npmjs.com/package/@css
 
 We have removed support for the `logical` keyword for  `margin`, `padding`, `border-width`, `border-style`, `border-color` properties. The main reason is that the rest of the spec has been implemented by all main browsers but none of them support the `logical` keyword. There's also a warning around it on the spec. See [4.7. Four-Directional Shorthand Properties](https://www.w3.org/TR/css-logical-1/#logical-shorthand-keyword) and also [[css-logical] Flow-relative syntax for margin-like shorthands #1282](https://github.com/w3c/csswg-drafts/issues/1282).
 
-We have also removed support for transforming `resize`, `float` and `clear`. The reason for this is that support on browsers differs greatly from the majority of the properties. This was a concern for us on PostCSS Preset Env given that we only run plugins that are needed depending on your browserconfig. As an example, this would mean that `logical` would be running and transforming `padding-block` when you wouldn't really need it.
+We have also removed support for transforming `resize`, `float`, and `clear`. The reason for this is that support on browsers differs greatly from the majority of the properties. This was a concern for us on PostCSS Preset Env given that we only run plugins that are needed depending on your browserconfig. As an example, this would mean that `logical` would be running and transforming `padding-block` when you wouldn't really need it.
 
 We have removed support for the `preserve` attribute. Logical properties can map to different physical properties which could lead to unexpected results.
 
 We have also changed how the plugin works in general. It no longer uses `:dir` to apply logical properties. This was done for several reasons:
 
-- It increases specificity of the generated CSS which is not ideal.
+- It increases the specificity of the generated CSS which is not ideal.
 - It does not fully cover all use cases (e.g. for vertical languages).
 
 #### How to migrate
@@ -254,7 +254,7 @@ postcssLogical({
 });
 ```
 
-- If you were relying on transforming `resize`, `float` and `clear` you should now also include [postcss-logical-float-and-clear](https://www.npmjs.com/package/@csstools/postcss-logical-float-and-clear) and [postcss-logical-resize](https://www.npmjs.com/package/@csstools/postcss-logical-resize) in your build.
+- If you were relying on transforming `resize`, `float`, and `clear` you should now also include [postcss-logical-float-and-clear](https://www.npmjs.com/package/@csstools/postcss-logical-float-and-clear) and [postcss-logical-resize](https://www.npmjs.com/package/@csstools/postcss-logical-resize) in your build.
 
 
 ### PostCSS Nesting breaking changes
