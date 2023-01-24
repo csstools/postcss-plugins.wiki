@@ -82,7 +82,7 @@ If you did rely on plugins that need a client-side polyfill, you must now pass t
 
 ```diff
 postcssPresetEnv({
-+  enableClientSidePolyfill: true
++  enableClientSidePolyfills: true
 });
 ```
 
