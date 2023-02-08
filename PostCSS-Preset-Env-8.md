@@ -29,9 +29,11 @@ The most notable are `importFrom` and `exportTo`. We discussed this in detail he
 
 We do value those sub features but we think they are worthy of dedicated plugins and should be kept separate from `postcss-preset-env`.
 
-We created two plugins that we think have more potential in the long run :
+We created three plugins that we think have more potential in the long run:
+
 - [PostCSS Design Tokens](https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-design-tokens#readme) to "import" bits of CSS.
 - [PostCSS Extract](https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-extract#readme) to "export" bits of CSS.
+- [PostCSS Global Data](https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-global-data#readme) to "inject" CSS into the PostCSS execution context, allowing plugins to access it but then removing it from the output.
 
 [See an example of `postcss-extract` to replace `exportTo`](https://github.com/csstools/postcss-plugins/wiki/PostCSS-Preset-Env-8#exportto-removal)
 
@@ -94,13 +96,15 @@ This affects the following plugins:
 
 If you used the `importFrom` or `exportTo` plugin options you will need to refactor your code so that you no longer rely on those sub-features.
 
+We also recommend the usage of [PostCSS Global Data](https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-global-data#readme) where `importFrom` was used. This plugin allows you to inject data from any source so the plugins have the data they need to generate media queries, custom properties, or custom selectors. It needs to run before PostCSS Preset Env for it to work.
+
 #### [PostCSS Env Function](https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-env-function) was removed from `postcss-preset-env`
 
 This plugin didn't actually polyfill a native feature.
 
 ##### How to migrate
 
-If you used the `env()` function in CSS with custom properties you will need to refactor your code so that you no longer rely on this feature.
+If you used the `env()` function in CSS with custom properties you will need to refactor your code so that you no longer rely on this feature. Alternatively, you can still use the plugin by installing it separately and adding it to your list of plugins manually so it always runs. However, do note that the plugin is not maintained anymore and is officially deprecated.
 
 --------------------------
 
@@ -147,7 +151,9 @@ Generated CSS is now also different since it prepends `js-blank-pseudo` to the d
 
 #### How to migrate
 
-If you used the `importFrom` or `exportTo` plugin options you will need to refactor your code so that you no longer rely on those sub-features.
+If you used the `importFrom` or `exportTo` plugin options you will need to refactor your code so that you no longer rely on those sub-features. 
+
+We also recommend the usage of [PostCSS Global Data](https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-global-data#readme) where `importFrom` was used. This plugin allows you to inject data from any source so the plugins have the data they need to generate media queries, custom properties, or custom selectors. It needs to run before PostCSS Preset Env for it to work.
 
 If you use relatively complex media queries together with `@custom-media` you should verify that the outcome is still the same.
 
@@ -157,8 +163,9 @@ If you use relatively complex media queries together with `@custom-media` you sh
 
 #### How to migrate
 
-If you used the `importFrom` or `exportTo` plugin options you will need to refactor your code so that you no longer rely on those sub features.
+If you used the `importFrom` or `exportTo` plugin options you will need to refactor your code so that you no longer rely on those sub features. 
 
+We also recommend the usage of [PostCSS Global Data](https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-global-data#readme) where `importFrom` was used. This plugin allows you to inject data from any source so the plugins have the data they need to generate media queries, custom properties, or custom selectors. It needs to run before PostCSS Preset Env for it to work.
 
 ### PostCSS Custom Selectors breaking changes
 
@@ -170,6 +177,8 @@ The usage of `:is()` is important to align Custom Selectors with its draft speci
 #### How to migrate
 
 If you used the `importFrom` or `exportTo` plugin options you will need to refactor your code so that you no longer rely on those sub-features.
+
+We also recommend the usage of [PostCSS Global Data](https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-global-data#readme) where `importFrom` was used. This plugin allows you to inject data from any source so the plugins have the data they need to generate media queries, custom properties, or custom selectors. It needs to run before PostCSS Preset Env for it to work.
 
 If you use pseudo-elements in custom selectors (e.g. `::before`) you will need to rewrite your custom selectors to remove these.
 
