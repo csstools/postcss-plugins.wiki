@@ -157,6 +157,15 @@ We also recommend the usage of [PostCSS Global Data](https://github.com/csstools
 
 If you use relatively complex media queries together with `@custom-media` you should verify that the outcome is still the same.
 
+If you used custom media references without parenthesis you must add these :
+
+```diff
+@custom-media --foo (min-width: 320px);
+
+- @media --foo {}
++ @media (--foo) {}
+```
+
 ### PostCSS Custom Properties breaking changes
 
 - `importFrom` and `exportTo` plugin options were removed
